@@ -469,8 +469,9 @@ static int admin_flash_usage(const CAPDU *capdu, RAPDU *rapdu) {
   if (P1 != ADMIN_FLASH_USAGE_TOTAL) EXCEPT(SW_WRONG_P1P2);
   if (LE < 2) EXCEPT(SW_WRONG_LENGTH);
 
-  RDATA[0] = get_fs_usage();
-  RDATA[1] = get_fs_size();
+  // One byte of KiB each: saturate instead of wrapping on larger file systems.
+  RDATA[0] = MIN(get_fs_usage(), UINT8_MAX);
+  RDATA[1] = MIN(get_fs_size(), UINT8_MAX);
   LL = 2;
 
   return 0;

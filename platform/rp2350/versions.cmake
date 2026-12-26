@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Release fields reported by this port.
+set(CANOKEY_FIDO_FIRMWARE_VERSION 196608) # 0x030000
+set(CANOKEY_CTAPHID_DEVICE_VERSION "3.0.0")
+set(CANOKEY_USB_BCD_DEVICE 0x0300)
+set(CANOKEY_PIV_VERSION "6.0.0")
+set(CANOKEY_OATH_VERSION "6.0.0")
